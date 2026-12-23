@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aangan (आँगन) — Live with Village Families Across India</title>
+
+  <!-- Editorial Serif + Clean Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================= STICKY NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <!-- Brand -->
+      <a href="#" class="brand">
+        <span class="brand-en">Aangan</span>
+        <span class="brand-divider">|</span>
+        <span class="brand-hi">आँगन</span>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="nav-links" id="navLinks">
+        <a href="#hosts" data-en="Village Homes" data-hi="गाँव के घर">Village Homes</a>
+        <a href="#day-timeline" data-en="A Day Here" data-hi="गाँव का एक दिन">A Day Here</a>
+        <a href="#dignity-pledge" data-en="85/15 Pledge" data-hi="85/15 पारदर्शिता">85/15 Pledge</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Switch Language">
+          <span class="lang-active">EN</span> / <span>हिंदी</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="openHostModal" data-en="Host a Guest" data-hi="मेज़बान बनें">
+          Host a Guest
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main sections will be added here in Steps 2–6 -->
+  <main id="app-main">
+    <main id="app-main">
+    <!-- ================= 7-SLIDE HERO CAROUSEL ================= -->
+    <section class="hero" id="hero" aria-label="Village Life Highlights">
+      <!-- Slides injected dynamically by app.js -->
+      <div class="hero-slides" id="heroSlides"></div>
+
+      <!-- Bottom Controls: Slide Counter, Progress Bars & Arrows -->
+      <div class="container hero-controls">
+        <div class="hero-progress" id="heroProgress" role="tablist" aria-label="Slide selector"></div>
+
+        <div class="hero-nav-btns">
+          <button class="icon-btn" id="prevSlide" aria-label="Previous slide">&#8592;</button>
+          <span class="slide-counter" id="slideCounter">01 / 07</span>
+          <button class="icon-btn" id="nextSlide" aria-label="Next slide">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FLOATING SEARCH DOCK ================= -->
+    <section class="container search-dock-wrap">
+      <form class="search-dock" id="searchForm">
+        <div class="search-field">
+          <label for="searchRegion" data-en="Region" data-hi="क्षेत्र">Region</label>
+          <select id="searchRegion">
+            <option value="all">All of India</option>
+            <option value="North">North (Himalayas & Plains)</option>
+            <option value="Central">Central (MP & Heartland)</option>
+            <option value="South">South (Ghats & Plantations)</option>
+            <option value="West">West (Desert & Crafts)</option>
+            <option value="East">East & Northeast</option>
+          </select>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="searchVibe" data-en="Village Vibe" data-hi="अनुभव">Village Vibe</label>
+          <select id="searchVibe">
+            <option value="all">Any Experience</option>
+            <option value="Farming">Farming & Harvest</option>
+            <option value="Crafts">Folk Art & Crafts</option>
+            <option value="Mountains">Mountain Retreat</option>
+            <option value="River">River & Forests</option>
+          </select>
+        </div>
+
+        <div class="search-divider"></div>
+
+        <div class="search-field">
+          <label for="searchGuests" data-en="Guests" data-hi="अतिथि">Guests</label>
+          <select id="searchGuests">
+            <option value="2">2 Guests</option>
+            <option value="4">3–4 Family</option>
+            <option value="6">5+ Group</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary search-submit" data-en="Find a Home" data-hi="घर खोजें">
+          Find a Home
+        </button>
+      </form>
+    </section>
+    <!-- ================= VERIFIED VILLAGE HOMES GRID ================= -->
+    <section class="section hosts-section" id="hosts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-en="VERIFIED VILLAGE FAMILIES" data-hi="सत्यापित ग्रामीण परिवार">
+              VERIFIED VILLAGE FAMILIES
+            </p>
+            <h2 class="section-title" data-en="Stay in a real home, not a themed resort." data-hi="किसी रिसॉर्ट नहीं, असली गाँव के घर में ठहरें।">
+              Stay in a real home, not a themed resort.
+            </h2>
+          </div>
+          <p class="section-sub" data-en="Every courtyard is personally visited by our Gaon Mitr for clean bathrooms, safe drinking water, and warm hospitality." data-hi="स्वच्छ बाथरूम, शुद्ध पानी और सुरक्षित आतिथ्य के लिए हर घर का हमारे गाँव मित्र द्वारा निरीक्षण किया गया है।">
+            Every courtyard is personally visited by our Gaon Mitr for clean bathrooms, safe drinking water, and warm hospitality.
+          </p>
+        </div>
+
+        <!-- Quick Vibe Filter Pills + Result Counter -->
+        <div class="filter-bar">
+          <div class="filter-pills" id="vibePills" role="group" aria-label="Filter by village experience">
+            <button class="pill-btn active" data-vibe="all" data-en="All Homes" data-hi="सभी घर">All Homes</button>
+            <button class="pill-btn" data-vibe="Mountains" data-en="🏔️ Mountains" data-hi="🏔️ पहाड़">🏔️ Mountains</button>
+            <button class="pill-btn" data-vibe="Farming" data-en="🌾 Farming & Harvest" data-hi="🌾 खेती और फसल">🌾 Farming & Harvest</button>
+            <button class="pill-btn" data-vibe="Crafts" data-en="🎨 Folk Art & Crafts" data-hi="🎨 लोक कला">🎨 Folk Art & Crafts</button>
+            <button class="pill-btn" data-vibe="River" data-en="🛶 River & Forests" data-hi="🛶 नदी और जंगल">🛶 River & Forests</button>
+          </div>
+
+          <div class="filter-meta">
+            <span id="resultsCount">Showing 6 verified families</span>
+            <button class="reset-link hidden" id="resetFilters" data-en="Reset filters" data-hi="फ़िल्टर हटाएँ">Reset filters</button>
+          </div>
+        </div>
+
+        <!-- Cards injected dynamically by app.js -->
+        <div class="hosts-grid" id="hostsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= A DAY IN THE AANGAN TIMELINE ================= -->
+    <section class="section timeline-section" id="day-timeline">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow" data-en="THE UNHURRIED RHYTHM" data-hi="गाँव की सहज लय">
+              THE UNHURRIED RHYTHM
+            </p>
+            <h2 class="section-title" data-en="A day in the Aangan." data-hi="आँगन में एक दिन।">
+              A day in the Aangan.
+            </h2>
+          </div>
+          <p class="section-sub" data-en="No packed tourist checklists—just five quiet chapters shaped by the sun, the kitchen, and the seasons." data-hi="कोई भागदौड़ भरी टूरिस्ट लिस्ट नहीं—बस सूरज, रसोई और मौसम के साथ चलता एक शांत दिन।">
+            No packed tourist checklists—just five quiet chapters shaped by the sun, the kitchen, and the seasons.
+          </p>
+        </div>
+
+        <div class="timeline-shell">
+          <!-- Left: Clickable Time Slots -->
+          <div class="timeline-tabs" id="timelineTabs" role="tablist" aria-label="Time of day"></div>
+
+          <!-- Right: Active Story Stage -->
+          <div class="timeline-stage" id="timelineStage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 85/15 DIGNITY PLEDGE CALCULATOR ================= -->
+    <section class="section pledge-section" id="dignity-pledge">
+      <div class="container">
+        <div class="pledge-card">
+          <div class="pledge-left">
+            <p class="eyebrow" data-en="THE 85/15 DIGNITY PLEDGE" data-hi="85/15 सम्मान का वादा">
+              THE 85/15 DIGNITY PLEDGE
+            </p>
+            <h2 class="section-title" data-en="See what your weekend actually funds." data-hi="देखें, आपकी छुट्टियाँ गाँव में क्या बदलाव लाती हैं।">
+              See what your weekend actually funds.
+            </h2>
+            <p class="pledge-intro" data-en="In typical commercial resorts, barely 15% of your bill stays in the local village. On Aangan, 85% transfers directly to your host family's bank account." data-hi="आम रिसॉर्ट्स में आपके खर्च का मुश्किल से 15% गाँव में रुकता है। आँगन पर 85% सीधा मेज़बान परिवार के खाते में जाता है।">
+              In typical commercial resorts, barely 15% of your bill stays in the local village. On Aangan, 85% transfers directly to your host family's bank account.
+            </p>
+
+            <!-- Interactive Sliders -->
+            <div class="calc-controls">
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="calcNights" data-en="Nights per stay" data-hi="प्रति यात्रा रातें">Nights per stay</label>
+                  <strong id="calcNightsVal">3 Nights</strong>
+                </div>
+                <input type="range" id="calcNights" min="1" max="10" value="3" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="calcTrips" data-en="City families visiting this month" data-hi="इस महीने आने वाले शहरी परिवार">City families visiting this month</label>
+                  <strong id="calcTripsVal">4 Families</strong>
+                </div>
+                <input type="range" id="calcTrips" min="1" max="15" value="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="pledge-right">
+            <div class="compare-box">
+              <p class="compare-eyebrow" data-en="DIRECT RURAL INCOME GENERATED" data-hi="गाँव के परिवार को सीधी आय">
+                DIRECT RURAL INCOME GENERATED
+              </p>
+
+              <div class="compare-row aangan-row">
+                <div class="compare-label">
+                  <span data-en="With Aangan (85% Direct)" data-hi="आँगन के साथ (85% सीधा)">With Aangan (85% Direct)</span>
+                  <strong id="aanganFamilyTotal">₹22,440</strong>
+                </div>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill fill-aangan" style="width: 85%;"></div>
+                </div>
+              </div>
+
+              <div class="compare-row resort-row">
+                <div class="compare-label">
+                  <span data-en="Typical Commercial Resort (~15% Local)" data-hi="आम रिसॉर्ट (~15% स्थानीय)">Typical Commercial Resort (~15% Local)</span>
+                  <strong id="resortLocalTotal">₹3,960</strong>
+                </div>
+                <div class="compare-bar-track">
+                  <div class="compare-bar-fill fill-resort" style="width: 15%;"></div>
+                </div>
+              </div>
+
+              <div class="impact-outcome-box">
+                <span class="impact-badge" id="impactMultiplier">5.6× more stays in the village</span>
+                <p id="impactOutcome"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  </main>
+
+  <!-- ================= EDITORIAL FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <!-- Rural Host Callout Banner -->
+      <div class="host-cta-strip">
+        <div>
+          <p class="eyebrow" data-en="FOR VILLAGE FAMILIES" data-hi="ग्रामीण परिवारों के लिए">FOR VILLAGE FAMILIES</p>
+          <h3 data-en="Have a spare room and a warm courtyard?" data-hi="क्या आपके घर में अतिरिक्त कमरा और खुला आँगन है?">
+            Have a spare room and a warm courtyard?
+          </h3>
+          <p data-en="Zero listing fees. No complicated apps. Our local Gaon Mitr visits your home, takes photos, and handles guest coordination." data-hi="कोई पंजीकरण शुल्क नहीं। कोई जटिल ऐप नहीं। हमारे स्थानीय गाँव मित्र आपके घर आकर पूरी मदद करते हैं।">
+            Zero listing fees. No complicated apps. Our local Gaon Mitr visits your home, takes photos, and handles guest coordination.
+          </p>
+        </div>
+        <button class="btn btn-primary" id="footerHostBtn" data-en="Register Your Home →" data-hi="अपना घर जोड़ें →">
+          Register Your Home →
+        </button>
+      </div>
+
+      <!-- Footer Columns -->
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a href="#" class="brand">
+            <span class="brand-en">Aangan</span>
+            <span class="brand-divider">|</span>
+            <span class="brand-hi">आँगन</span>
+          </a>
+          <p class="footer-tagline" data-en="Connecting city travelers with verified village families across India—built on dignity, slow living, and an 85/15 income pledge." data-hi="शहरी यात्रियों को भारत के सत्यापित ग्रामीण परिवारों से जोड़ने वाला मंच—सम्मान, सहज जीवन और 85/15 आय के वादे के साथ।">
+            Connecting city travelers with verified village families across India—built on dignity, slow living, and an 85/15 income pledge.
+          </p>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 data-en="Explore" data-hi="जानें">Explore</h4>
+          <a href="#hosts" data-en="Village Homes" data-hi="गाँव के घर">Village Homes</a>
+          <a href="#day-timeline" data-en="A Day in the Aangan" data-hi="गाँव का एक दिन">A Day in the Aangan</a>
+          <a href="#dignity-pledge" data-en="85/15 Dignity Pledge" data-hi="85/15 पारदर्शिता">85/15 Dignity Pledge</a>
+        </div>
+
+        <div class="footer-links-col">
+          <h4 data-en="Trust & Support" data-hi="विश्वास और सहायता">Trust & Support</h4>
+          <span>✓ <span data-en="In-person Gaon Mitr audit" data-hi="गाँव मित्र द्वारा निरीक्षण">In-person Gaon Mitr audit</span></span>
+          <span>✓ <span data-en="85% direct UPI / bank transfer" data-hi="85% सीधा बैंक ट्रांसफर">85% direct UPI / bank transfer</span></span>
+          <span>✓ <span data-en="24/7 Hindi & English support" data-hi="24/7 हिंदी व अंग्रेज़ी सहायता">24/7 Hindi & English support</span></span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Aangan (आँगन). Crafted for rural India.</span>
+        <span data-en="You are a guest in a family's home, not a customer at a resort." data-hi="आप एक परिवार के मेहमान हैं, किसी रिसॉर्ट के ग्राहक नहीं।">
+          You are a guest in a family's home, not a customer at a resort.
+        </span>
+      </div>
+    </div>
+  </footer>
+  <!-- ================= SPLIT DETAIL & BOOKING MODAL ================= -->
+  <div class="modal-backdrop hidden" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card modal-split">
+      <button class="modal-close" id="closeBookingModal" aria-label="Close modal">&times;</button>
+
+      <!-- Left Column: Home Story & Details -->
+      <div class="modal-left">
+        <div class="modal-hero-img" id="modalImgWrap">
+          <img id="modalImg" src="" alt="" />
+          <span class="host-badge" id="modalVerified">✓ Verified Home</span>
+        </div>
+
+        <div class="modal-story-body">
+          <p class="host-loc" id="modalLoc"></p>
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-byline" id="modalHost"></p>
+          <p class="modal-story" id="modalStory"></p>
+
+          <div class="modal-reality-box">
+            <span class="reality-label" data-en="Honest Ground Check:" data-hi="ज़मीनी जांच:">Honest Ground Check:</span>
+            <span id="modalNote"></span>
+          </div>
+
+          <div class="host-tags" id="modalTags"></div>
+        </div>
+      </div>
+
+      <!-- Right Column: Live Booking & 85/10/5 Split -->
+      <div class="modal-right">
+        <div id="bookingFormView">
+          <p class="eyebrow" data-en="TRANSPARENT BOOKING" data-hi="पारदर्शी बुकिंग">TRANSPARENT BOOKING</p>
+          <h4 class="booking-heading" data-en="Plan your village stay" data-hi="अपने प्रवास की योजना बनाएँ">
+            Plan your village stay
+          </h4>
+
+          <form id="bookingForm" class="booking-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="bookCheckin" data-en="Check-in Date" data-hi="आगमन तिथि">Check-in Date</label>
+                <input type="date" id="bookCheckin" required />
+              </div>
+
+              <div class="form-group">
+                <label for="bookNights" data-en="Nights" data-hi="रातें">Nights</label>
+                <select id="bookNights">
+                  <option value="2">2 Nights (Weekend)</option>
+                  <option value="3" selected>3 Nights (Recommended)</option>
+                  <option value="5">5 Nights (Slow Living)</option>
+                  <option value="7">7 Nights (Full Reset)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="bookGuests" data-en="Guests" data-hi="अतिथि">Guests</label>
+                <select id="bookGuests"></select>
+              </div>
+
+              <div class="form-group">
+                <label for="bookName" data-en="Your Name" data-hi="आपका नाम">Your Name</label>
+                <input type="text" id="bookName" placeholder="e.g. Ananya Sharma" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="bookPhone" data-en="WhatsApp / Phone Number" data-hi="व्हाट्सएप / फ़ोन नंबर">WhatsApp / Phone Number</label>
+              <input type="tel" id="bookPhone" placeholder="+91 98765 43210" required />
+            </div>
+
+            <!-- Live 85 / 10 / 5 Money-Split Visualizer -->
+            <div class="split-box">
+              <div class="split-total-row">
+                <span data-en="Total (Stay + All Home Meals)" data-hi="कुल राशि (ठहरना + भोजन)">Total (Stay + All Home Meals)</span>
+                <strong class="split-total-val" id="splitTotal">₹0</strong>
+              </div>
+
+              <div class="split-bar" aria-label="85/10/5 revenue split bar">
+                <div class="split-seg seg-family" style="width: 85%;" title="85% Direct to Host Family"></div>
+                <div class="split-seg seg-gaon" style="width: 10%;" title="10% Gaon Mitr & Local Support"></div>
+                <div class="split-seg seg-platform" style="width: 5%;" title="5% Aangan Platform"></div>
+              </div>
+
+              <ul class="split-legend">
+                <li>
+                  <span><i class="dot dot-family"></i> <span data-en="Direct to Host Family (85%)" data-hi="सीधे मेज़बान परिवार को (85%)">Direct to Host Family (85%)</span></span>
+                  <strong id="splitFamilyAmt">₹0</strong>
+                </li>
+                <li>
+                  <span><i class="dot dot-gaon"></i> <span data-en="Gaon Mitr & Verification (10%)" data-hi="गाँव मित्र और सहायता (10%)">Gaon Mitr & Verification (10%)</span></span>
+                  <strong id="splitGaonAmt">₹0</strong>
+                </li>
+                <li>
+                  <span><i class="dot dot-platform"></i> <span data-en="Aangan Platform Upkeep (5%)" data-hi="आँगन प्लेटफ़ॉर्म (5%)">Aangan Platform Upkeep (5%)</span></span>
+                  <strong id="splitPlatformAmt">₹0</strong>
+                </li>
+              </ul>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" data-en="Request Stay (No Advance Fee)" data-hi="बुकिंग अनुरोध भेजें (कोई अग्रिम शुल्क नहीं)">
+              Request Stay (No Advance Fee)
+            </button>
+          </form>
+        </div>
+
+        <!-- Instant Confirmation State -->
+        <div id="bookingSuccessView" class="booking-success hidden">
+          <div class="success-icon">✓</div>
+          <h3 data-en="Stay Request Sent!" data-hi="बुकिंग अनुरोध भेज दिया गया!">Stay Request Sent!</h3>
+          <p id="successSummary"></p>
+          <p class="success-note" data-en="Our local Gaon Mitr will confirm room availability with the family and message you on WhatsApp within 2 hours." data-hi="हमारे स्थानीय गाँव मित्र परिवार से पुष्टि करके 2 घंटे के भीतर आपको व्हाट्सएप पर सूचित करेंगे।">
+            Our local Gaon Mitr will confirm room availability with the family and message you on WhatsApp within 2 hours.
+          </p>
+          <button class="btn btn-primary btn-sm" id="doneSuccessBtn" data-en="Back to Village Homes" data-hi="अन्य घर देखें">
+            Back to Village Homes
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
