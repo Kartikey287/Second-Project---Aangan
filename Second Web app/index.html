@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floating Strings Synth — Studio Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <video id="webcam" autoplay playsinline muted></video>
+    <canvas id="canvas"></canvas>
+
+    <!-- Top Telemetry Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="liveDot"></span>
+        <h1>Floating Strings</h1>
+        <span class="badge" id="statusText">Idle</span>
+      </div>
+
+      <div class="telemetry">
+        <div class="metric">
+          <span class="label">Note</span>
+          <span class="value" id="noteReadout">--</span>
+        </div>
+        <div class="metric">
+          <span class="label">Strings</span>
+          <span class="value" id="stringCount">0</span>
+        </div>
+        <div class="metric">
+          <span class="label">Hands</span>
+          <span class="value" id="handCount">0/2</span>
+        </div>
+        <div class="metric">
+          <span class="label">FPS</span>
+          <span class="value" id="fpsReadout">0</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="startBtn" class="btn-primary">Start Camera</button>
+        <button id="panelToggleBtn" class="btn-ghost">Controls</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Side Dashboard -->
+    <aside class="panel" id="controlPanel">
+      <section class="panel-section">
+        <h2>Audio &amp; Scale</h2>
+        <label class="field">
+          <span>Scale</span>
+          <select id="scaleSelect">
+            <option value="cMajPent">C Major Pentatonic</option>
+            <option value="aMinPent">A Minor Pentatonic</option>
+            <option value="cMajor">C Major</option>
+            <option value="dMinor">D Minor</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Timbre</span>
+          <select id="timbreSelect">
+            <option value="harp">Harp Pluck</option>
+            <option value="warm">Warm Synth</option>
+            <option value="bell">Glass Bell</option>
+            <option value="sine">Soft Sine</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Volume <strong id="volVal">75%</strong></span>
+          <input type="range" id="volumeSlider" min="0" max="100" value="75" />
+        </label>
+
+        <label class="field">
+          <span>Sustain / Decay <strong id="decayVal">1.4s</strong></span>
+          <input type="range" id="decaySlider" min="0.4" max="3.0" step="0.1" value="1.4" />
+        </label>
+      </section>
+
+      <section class="panel-section">
+        <h2>Tracking &amp; Visuals</h2>
+        <label class="field">
+          <span>Pinch Threshold <strong id="pinchVal">42px</strong></span>
+          <input type="range" id="pinchSlider" min="20" max="75" value="42" />
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="skeletonToggle" checked />
+          <span>Show hand skeleton</span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="labelsToggle" checked />
+          <span>Show note labels on strings</span>
+        </label>
+
+        <label class="toggle">
+          <input type="checkbox" id="octaveColorToggle" checked />
+          <span>Color-code strings by octave</span>
+        </label>
+      </section>
+
+      <section class="panel-section actions-grid">
+        <button id="undoBtn" class="btn-ghost">Undo (Z)</button>
+        <button id="clearBtn" class="btn-danger">Clear (C)</button>
+        <button id="muteBtn" class="btn-ghost full-span">Mute Audio (M)</button>
+      </section>
+
+      <div class="legend">
+        <span><i class="swatch c3"></i>C3–A3</span>
+        <span><i class="swatch c4"></i>C4–B4</span>
+        <span><i class="swatch c5"></i>C5–C6</span>
+      </div>
+    </aside>
+
+    <!-- Bottom Hint Pill -->
+    <div class="hint">
+      Pinch both hands to stretch &amp; drop a string · Swipe index finger to pluck · <strong>Z</strong> undo · <strong>C</strong> clear · <strong>M</strong> mute
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
